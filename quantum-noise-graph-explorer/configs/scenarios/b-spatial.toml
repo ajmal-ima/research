@@ -1,0 +1,15 @@
+# Model B: spatially correlated noise, exponential kernel, half the
+# variance shared, correlation length of 1.5 lattice spacings.
+name = "spatial"
+n_steps = 3000
+seed = 2
+
+[topology]
+kind = "lattice"
+n = 36
+
+[spatial]
+sigma = 1.0
+c = 0.5
+kernel = "exponential"
+length = 1.5

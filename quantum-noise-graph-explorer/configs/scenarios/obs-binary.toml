@@ -1,0 +1,18 @@
+# Observation layer: the spatial field of b-spatial.toml, seen only as
+# binary error events.
+name = "spatial-binary"
+n_steps = 10000
+seed = 9
+
+[topology]
+kind = "lattice"
+n = 36
+
+[spatial]
+c = 0.5
+length = 1.5
+
+[observation]
+kind = "binary"
+p0 = 0.02
+kappa = 0.05
