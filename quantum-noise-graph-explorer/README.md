@@ -124,3 +124,7 @@ docs/                  model notes, network methods, assumptions
 - [docs/references.md](docs/references.md): the verified reading list (30 entries).
 - Project page: [research.ajmal.science/noise-graph/](https://research.ajmal.science/noise-graph/)
 
+
+## License
+
+The code in this folder is released under the [MIT License](LICENSE). The rest of the `research` repository (the website) is not covered by it.
