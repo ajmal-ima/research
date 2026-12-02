@@ -25,8 +25,8 @@ The project simulates noise on a set of qubits with a known, planted correlation
 | Phase | Content | State |
 | --- | --- | --- |
 | 1 | Scientific formulation, models, validation design | Done |
-| 2 | Noise simulation, reproducible datasets, tests | **This version** |
-| 3 | Correlation matrices and network construction | Not started |
+| 2 | Noise simulation, reproducible datasets, tests | Done |
+| 3 | Correlation matrices and network construction | **This version** |
 | 4 | Validation experiments | Not started |
 | 5 | Streamlit dashboard | Not started |
 | 6 | Write-up and project page | Not started |
@@ -44,7 +44,7 @@ xi_i(t) = eta_i(t)      spatial field: independent (c = 0) or correlated with
                         hidden couplings; or a regime change at a set time
 ```
 
-Each driving process follows one time law: white, random walk, slow drift (AR(1)), 1/f^alpha, periodic, or telegraph. An observation layer then returns the latent signal directly, with added measurement noise, or as binary error events. See [docs/noise-models.md](docs/noise-models.md) for equations and assumptions.
+Each driving process follows one time law: white, random walk, slow drift (AR(1)), 1/f^alpha, periodic, or telegraph. An observation layer then returns the latent signal directly, with added measurement noise, or as binary error events. See [docs/noise-models.md](docs/noise-models.md) for equations and assumptions, and [docs/network-methods.md](docs/network-methods.md) for how networks are built from the signals.
 
 ## Quick start
 
@@ -52,8 +52,9 @@ Each driving process follows one time law: white, random walk, slow drift (AR(1)
 cd quantum-noise-graph-explorer        # this folder, inside the research repo
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest                                  # 104 tests, a few seconds
+pytest                                  # 136 tests, a few seconds
 python scripts/make_datasets.py         # writes results/datasets/*.npz
+python scripts/network_summary.py       # one network per preset
 ```
 
 ```python
@@ -65,6 +66,11 @@ ds.latent            # (n_qubits, n_steps) latent noise
 ds.observed          # what the observation layer returns
 ds.truth.correlation # planted correlation matrix, for scoring
 ds.layout.graph      # physical connectivity (NetworkX)
+
+from qnge.network.pipeline import NetworkConfig, analyse
+res = analyse(ds.observed, NetworkConfig(significance="fisher_teff", rule="significance", q=0.05))
+res.corr             # estimated correlation matrix
+res.graph            # noise-correlation graph (NetworkX), edges carry r, p-value, CI
 ```
 
 Every scenario is plain data with a seed. The same scenario always gives the same arrays, and each random component draws from its own named stream, so switching one component on or off does not change the others.
@@ -82,10 +88,21 @@ src/qnge/
     temporal.py        the six time laws
     sources.py         spatial, common-mode, local and anomaly sources
     generate.py        Scenario -> Dataset with ground truth
+  network/
+    preprocess.py      differencing, detrending, standardising
+    estimators.py      Pearson, Spearman, Ledoit-Wolf, partial, mode removal
+    nulls.py           Fisher test with effective sample size, surrogates, FDR
+    build.py           sparsification rules, graph building, node statistics
+    rolling.py         sliding-window networks and change statistics
+    pipeline.py        NetworkConfig -> NetworkResult in one call
+  analysis/
+    metrics.py         degree, strength, clustering, distance decay, comparison
+    spectral.py        eigenvalues against Marchenko-Pastur, filtered matrices
+    communities.py     Louvain, and the correlation-matrix null model
 configs/scenarios/     one TOML preset per model (A to F, plus observation)
 scripts/               dataset generation
 tests/                 unit and statistical tests
-docs/                  model notes and assumptions
+docs/                  model notes, network methods, assumptions
 ```
 
 ## References
