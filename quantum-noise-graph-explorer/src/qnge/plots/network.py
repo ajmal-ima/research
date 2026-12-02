@@ -17,6 +17,7 @@ def network_figure(positions: np.ndarray, g_corr: nx.Graph, *, g_phys: nx.Graph 
                    node_text: list[str] | None = None, title: str | None = None,
                    height: int = 520, max_width: float = 7.0, highlight: np.ndarray | None = None) -> go.Figure:
     pos = np.asarray(positions, dtype=float)
+    arcs = _collinear(pos)  # on a chain every edge would lie on one line, so bend them
     fig = go.Figure()
 
     if g_phys is not None and g_phys.number_of_edges():
@@ -35,14 +36,14 @@ def network_figure(positions: np.ndarray, g_corr: nx.Graph, *, g_phys: nx.Graph 
                 sel = [e for e, k in zip(edges, bins) if k == b and np.sign(e[2]["corr"]) == sign]
                 if not sel:
                     continue
-                xs, ys = _segments(pos, [(u, v) for u, v, _ in sel])
+                xs, ys = _segments(pos, [(u, v) for u, v, _ in sel], arcs=arcs)
                 fig.add_trace(go.Scatter(
                     x=xs, y=ys, mode="lines", hoverinfo="skip", legendgroup=label, name=label,
                     showlegend=not shown, opacity=0.35 + 0.6 * (b + 1) / _WIDTH_BINS,
                     line=dict(color=colour, width=0.8 + max_width * (b + 1) / _WIDTH_BINS)))
                 shown = True
         # invisible midpoints carry the edge hover text
-        mid = np.array([(pos[u] + pos[v]) / 2 for u, v, _ in edges])
+        mid = np.array([_midpoint(pos, u, v, arcs) for u, v, _ in edges])
         fig.add_trace(go.Scatter(
             x=mid[:, 0], y=mid[:, 1], mode="markers", marker=dict(size=10, opacity=0),
             hovertemplate="%{text}<extra></extra>", showlegend=False,
@@ -74,11 +75,41 @@ def _label_colours(values: np.ndarray) -> list[str]:
     return ["white" if v > 0.6 else "#191919" for v in t]
 
 
-def _segments(pos: np.ndarray, edges) -> tuple[list, list]:
+def _collinear(pos: np.ndarray) -> bool:
+    if len(pos) < 3:
+        return False
+    c = pos - pos.mean(axis=0)
+    sv = np.linalg.svd(c, compute_uv=False)
+    return bool(sv[1] <= 1e-9 * max(sv[0], 1e-12))
+
+
+_ARC = np.linspace(0.0, 1.0, 17)
+
+
+def _arc_points(pos: np.ndarray, u: int, v: int) -> np.ndarray:
+    """Quadratic curve from u to v bowing sideways by a third of their distance."""
+    a, b = pos[u], pos[v]
+    d = b - a
+    normal = np.array([-d[1], d[0]])
+    ctrl = (a + b) / 2 + normal / 3
+    t = _ARC[:, None]
+    return (1 - t) ** 2 * a + 2 * (1 - t) * t * ctrl + t**2 * b
+
+
+def _midpoint(pos: np.ndarray, u: int, v: int, arcs: bool) -> np.ndarray:
+    return _arc_points(pos, u, v)[len(_ARC) // 2] if arcs else (pos[u] + pos[v]) / 2
+
+
+def _segments(pos: np.ndarray, edges, arcs: bool = False) -> tuple[list, list]:
     xs, ys = [], []
     for u, v in edges:
-        xs += [pos[u, 0], pos[v, 0], None]
-        ys += [pos[u, 1], pos[v, 1], None]
+        if arcs:
+            pts = _arc_points(pos, min(u, v), max(u, v))
+            xs += list(pts[:, 0]) + [None]
+            ys += list(pts[:, 1]) + [None]
+        else:
+            xs += [pos[u, 0], pos[v, 0], None]
+            ys += [pos[u, 1], pos[v, 1], None]
     return xs, ys
 
 

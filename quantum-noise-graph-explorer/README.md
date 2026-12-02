@@ -28,8 +28,8 @@ The project simulates noise on a set of qubits with a known, planted correlation
 | 2 | Noise simulation, reproducible datasets, tests | Done |
 | 3 | Correlation matrices and network construction | Done |
 | 4 | Validation experiments | Done: 55 of 63 pass marks met, see [docs/validation.md](docs/validation.md) |
-| 5 | Streamlit dashboard | Done, see [docs/dashboard.md](docs/dashboard.md) |
-| 6 | Write-up and project page | **This version**: [docs/summary.md](docs/summary.md) and [research.ajmal.science/noise-graph/](https://research.ajmal.science/noise-graph/) |
+| 5 | Streamlit dashboard | Done: [live](https://qngres.streamlit.app/), see [docs/dashboard.md](docs/dashboard.md) |
+| 6 | Write-up and project page | Done: [docs/summary.md](docs/summary.md) and [research.ajmal.science/noise-graph/](https://research.ajmal.science/noise-graph/) |
 
 ## Noise model
 
@@ -123,6 +123,7 @@ docs/                  model notes, network methods, assumptions
 - [docs/validation.md](docs/validation.md): all eight experiments and their pass marks.
 - [docs/references.md](docs/references.md): the verified reading list (30 entries).
 - Project page: [research.ajmal.science/noise-graph/](https://research.ajmal.science/noise-graph/)
+- Live dashboard: [qngres.streamlit.app](https://qngres.streamlit.app/)
 
 
 ## License

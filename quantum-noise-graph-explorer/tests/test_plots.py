@@ -65,3 +65,13 @@ def test_independent_noise_null_density_integrates_to_one():
     fig = stats.correlation_distribution(np.array([[1, -0.9, 0.9], [-0.9, 1, 0], [0.9, 0, 1]]), 50.0)
     x, y = np.asarray(fig.data[1].x), np.asarray(fig.data[1].y)
     assert abs(np.trapezoid(y, x) - 1) < 0.01
+
+
+def test_chain_edges_are_drawn_as_arcs_off_the_line():
+    pos = np.array([[i, 0.0] for i in range(4)])
+    g = nx.Graph()
+    g.add_nodes_from(range(4))
+    g.add_edge(0, 3, weight=0.5, corr=0.5)
+    fig = network.network_figure(pos, g)
+    edge = [t for t in fig.data if t.name == "positive correlation"][0]
+    assert max(abs(y) for y in edge.y if y is not None) > 0.4

@@ -51,5 +51,5 @@ Harper and Flammia learned a graphical model of correlated noise on a real 39-qu
 
 ## Try it
 
-- Interactive dashboard: see [dashboard.md](dashboard.md), or run `streamlit run dashboard/app.py`.
+- Interactive dashboard: [qngres.streamlit.app](https://qngres.streamlit.app/) (details in [dashboard.md](dashboard.md)), or run `streamlit run dashboard/app.py`.
 - Code, tests and every result: this folder. `pytest` runs 166 tests in about 15 seconds.

@@ -1,5 +1,7 @@
 # The dashboard
 
+Live at **[qngres.streamlit.app](https://qngres.streamlit.app/)** (Streamlit Community Cloud). To run it locally:
+
 ```bash
 pip install -e ".[dashboard]"
 streamlit run dashboard/app.py
@@ -33,7 +35,7 @@ The **tiles** across the top give the qubit count, record length, mean noise var
 
 ## Deployment
 
-The app is meant for Streamlit Community Cloud with `quantum-noise-graph-explorer/dashboard/app.py` as the entry point and `dashboard/requirements.txt` for packages. If the `qnge` package is not installed, the app adds `src/` to the import path itself. Deployment and the link from ajmal.science belong to Phase 6.
+The app is meant for Streamlit Community Cloud with `quantum-noise-graph-explorer/dashboard/app.py` as the entry point and `dashboard/requirements.txt` for packages. If the `qnge` package is not installed, the app adds `src/` to the import path itself. It is deployed at https://qngres.streamlit.app/ and linked from the project page.
 
 ## Limits
 
