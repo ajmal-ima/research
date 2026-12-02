@@ -28,8 +28,8 @@ The project simulates noise on a set of qubits with a known, planted correlation
 | 2 | Noise simulation, reproducible datasets, tests | Done |
 | 3 | Correlation matrices and network construction | Done |
 | 4 | Validation experiments | Done: 55 of 63 pass marks met, see [docs/validation.md](docs/validation.md) |
-| 5 | Streamlit dashboard | **This version**, see [docs/dashboard.md](docs/dashboard.md) |
-| 6 | Write-up and project page | Not started |
+| 5 | Streamlit dashboard | Done, see [docs/dashboard.md](docs/dashboard.md) |
+| 6 | Write-up and project page | **This version**: [docs/summary.md](docs/summary.md) and [research.ajmal.science/noise-graph/](https://research.ajmal.science/noise-graph/) |
 
 ## Noise model
 
@@ -117,12 +117,10 @@ tests/                 unit and statistical tests
 docs/                  model notes, network methods, assumptions
 ```
 
-## References
+## Read more
 
-The full verified reading list is kept in the project's Phase 1 proposal and will move into `docs/` with Phase 6. Key starting points:
+- [docs/summary.md](docs/summary.md): the write-up: question, method, findings, limits.
+- [docs/validation.md](docs/validation.md): all eight experiments and their pass marks.
+- [docs/references.md](docs/references.md): the verified reading list (30 entries).
+- Project page: [research.ajmal.science/noise-graph/](https://research.ajmal.science/noise-graph/)
 
-- C. D. Wilen et al., Correlated charge noise and relaxation errors in superconducting qubits, *Nature* 594 (2021). [arXiv:2012.06029](https://arxiv.org/abs/2012.06029)
-- U. von Lüpke et al., Two-qubit spectroscopy of spatiotemporally correlated quantum noise in superconducting qubits, *PRX Quantum* 1, 010305 (2020). [arXiv:1912.04982](https://arxiv.org/abs/1912.04982)
-- R. Harper, S. T. Flammia, Learning correlated noise in a 39-qubit quantum processor, *PRX Quantum* 4, 040311 (2023). [arXiv:2303.00780](https://arxiv.org/abs/2303.00780)
-- L. Laloux, P. Cizeau, J.-P. Bouchaud, M. Potters, Noise dressing of financial correlation matrices, *Phys. Rev. Lett.* 83, 1467 (1999). [arXiv:cond-mat/9810255](https://arxiv.org/abs/cond-mat/9810255)
-- M. MacMahon, D. Garlaschelli, Community detection for correlation matrices, *Phys. Rev. X* 5, 021006 (2015). [arXiv:1311.1924](https://arxiv.org/abs/1311.1924)
