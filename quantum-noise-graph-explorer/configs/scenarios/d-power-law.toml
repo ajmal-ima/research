@@ -1,0 +1,16 @@
+# Model D: spatially correlated 1/f noise on a ring.
+name = "power-law-ring"
+n_steps = 4096
+seed = 5
+
+[topology]
+kind = "ring"
+n = 20
+
+[spatial]
+c = 0.6
+length = 2.0
+
+[spatial.temporal]
+law = "power_law"
+alpha = 1.0

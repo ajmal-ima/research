@@ -1,0 +1,16 @@
+# Model C: weak spatial correlation hidden under a uniform common mode.
+name = "common-mode"
+n_steps = 3000
+seed = 3
+
+[topology]
+kind = "lattice"
+n = 36
+
+[spatial]
+c = 0.4
+length = 1.0
+
+[common]
+strength = 0.8
+loading = "uniform"

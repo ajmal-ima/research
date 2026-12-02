@@ -1,0 +1,16 @@
+# Model D: independent qubits whose noise drifts slowly (AR(1), phi = 0.98).
+# Correlations should be zero, but naive estimates will show spurious edges.
+name = "slow-drift"
+n_steps = 3000
+seed = 4
+
+[topology]
+kind = "chain"
+n = 16
+
+[spatial]
+c = 0.0
+
+[spatial.temporal]
+law = "ou"
+phi = 0.98

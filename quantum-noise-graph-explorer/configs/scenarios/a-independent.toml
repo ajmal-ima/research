@@ -1,0 +1,12 @@
+# Model A: independent white noise on a 6 x 6 lattice. The null case.
+name = "independent"
+n_steps = 3000
+seed = 1
+
+[topology]
+kind = "lattice"
+n = 36
+
+[spatial]
+sigma = 1.0
+c = 0.0

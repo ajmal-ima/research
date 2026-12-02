@@ -1,0 +1,18 @@
+# Model E: bursts from a source near qubit 14 on a 6 x 6 lattice, on top
+# of independent background noise.
+name = "local-burst"
+n_steps = 3000
+seed = 6
+
+[topology]
+kind = "lattice"
+n = 36
+
+[local]
+amplitude = 3.0
+center = 14
+footprint = 1.2
+tau = 30.0
+burst_times = [400, 1500, 2400]
+burst_rate = 0.001
+region_cut = 0.3

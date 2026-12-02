@@ -1,0 +1,20 @@
+# Model F: the correlation length grows from 0.5 to 3 spacings at t = 2000.
+name = "regime-change"
+n_steps = 4000
+seed = 8
+
+[topology]
+kind = "lattice"
+n = 25
+
+[spatial]
+c = 0.6
+length = 0.5
+
+[[anomalies]]
+kind = "regime_change"
+change_time = 2000
+
+[anomalies.after]
+c = 0.6
+length = 3.0
