@@ -26,8 +26,8 @@ The project simulates noise on a set of qubits with a known, planted correlation
 | --- | --- | --- |
 | 1 | Scientific formulation, models, validation design | Done |
 | 2 | Noise simulation, reproducible datasets, tests | Done |
-| 3 | Correlation matrices and network construction | **This version** |
-| 4 | Validation experiments | Not started |
+| 3 | Correlation matrices and network construction | Done |
+| 4 | Validation experiments | **This version**: 55 of 63 pass marks met, see [docs/validation.md](docs/validation.md) |
 | 5 | Streamlit dashboard | Not started |
 | 6 | Write-up and project page | Not started |
 
@@ -52,9 +52,11 @@ Each driving process follows one time law: white, random walk, slow drift (AR(1)
 cd quantum-noise-graph-explorer        # this folder, inside the research repo
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest                                  # 136 tests, a few seconds
+pytest                                  # 151 tests, under 10 seconds
 python scripts/make_datasets.py         # writes results/datasets/*.npz
 python scripts/network_summary.py       # one network per preset
+python -m qnge.experiments.runner --repeats 200   # validation, about 12 min on 4 cores
+python -m qnge.experiments.report                 # figures and reports/phase4/REPORT.md
 ```
 
 ```python
@@ -99,8 +101,14 @@ src/qnge/
     metrics.py         degree, strength, clustering, distance decay, comparison
     spectral.py        eigenvalues against Marchenko-Pastur, filtered matrices
     communities.py     Louvain, and the correlation-matrix null model
+    recovery.py        precision, recall, F1, ROC AUC, ARI against the truth
+  experiments/
+    registry.py        E1-E8 with their pass marks
+    runner.py          seeded, parallel grid x repeats
+    report.py          figures and the Markdown report
 configs/scenarios/     one TOML preset per model (A to F, plus observation)
-scripts/               dataset generation
+scripts/               dataset generation, network summary
+reports/phase4/        validation results: raw trials, summaries, figures, report
 tests/                 unit and statistical tests
 docs/                  model notes, network methods, assumptions
 ```

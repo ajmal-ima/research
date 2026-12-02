@@ -97,11 +97,11 @@ def e1_criteria(s: pd.DataFrame) -> list[Criterion]:
     out = []
     for _, row in s.iterrows():
         v = row["sd_r_sqrt_t_mean"]
-        out.append(Criterion("E1", f"std of r x sqrt(T), N={row.n}, T={row.t}", v, "within 10% of 1", abs(v - 1) <= 0.1))
+        out.append(Criterion("E1", f"std of r x sqrt(T), N={int(row.n)}, T={int(row.t)}", v, "within 10% of 1", abs(v - 1) <= 0.1))
     for _, row in s.iterrows():
         v = row["any_false_edge_mean"]
         tol = 2 * math.sqrt(Q * (1 - Q) / row["repeats"])
-        out.append(Criterion("E1", f"runs with any false edge at FDR {Q}, N={row.n}, T={row.t}", v,
+        out.append(Criterion("E1", f"runs with any false edge at FDR {Q}, N={int(row.n)}, T={int(row.t)}", v,
                              f"<= {Q} (+{tol:.3f} Monte Carlo)", v <= Q + tol))
     return out
 
@@ -144,7 +144,7 @@ def e2_criteria(s: pd.DataFrame) -> list[Criterion]:
     out = []
     for _, row in s[(s.c == 0.5) & (s.t == 3000)].iterrows():
         v = row["abs_length_rel_err_mean"]
-        out.append(Criterion("E2", f"mean |relative error| of fitted length, c=0.5, T=3000, l={row.length}",
+        out.append(Criterion("E2", f"mean abs. relative error of fitted length, c=0.5, T=3000, l={row.length:g}",
                              v, "< 0.15", v < 0.15))
     return out
 
@@ -255,10 +255,10 @@ def e3b_criteria(s: pd.DataFrame) -> list[Criterion]:
     out = []
     for st in [0.5, 1.0, 1.5]:
         best = s[(s.strength == st) & (s.method != "pearson")]["edge_f1_mean"].max()
-        out.append(Criterion("E3", f"best edge F1 after common-mode correction, strength={st}", float(best),
+        out.append(Criterion("E3", f"best edge F1 after common-mode correction, strength={st:g}", float(best),
                              ">= 0.8", best >= 0.8))
         raw = float(_row(s, strength=st, method="pearson")["edge_f1_mean"])
-        out.append(Criterion("E3", f"edge F1 with no correction (Pearson), strength={st}", raw, "reported", None))
+        out.append(Criterion("E3", f"edge F1 with no correction (Pearson), strength={st:g}", raw, "reported", None))
     return out
 
 
@@ -299,8 +299,8 @@ def e4_criteria(s: pd.DataFrame) -> list[Criterion]:
     for a in [2.0, 4.0, 8.0]:
         row = _row(s, amplitude=a)
         p, r = row["region_precision_mean"], row["region_recall_mean"]
-        out.append(Criterion("E4", f"region precision, amplitude={a}", p, ">= 0.8", bool(p >= 0.8)))
-        out.append(Criterion("E4", f"region recall, amplitude={a}", r, ">= 0.8", bool(r >= 0.8)))
+        out.append(Criterion("E4", f"region precision, amplitude={a:g}", p, ">= 0.8", bool(p >= 0.8)))
+        out.append(Criterion("E4", f"region recall, amplitude={a:g}", r, ">= 0.8", bool(r >= 0.8)))
     return out
 
 
@@ -339,9 +339,9 @@ def e5_trial(p: dict, seed: int) -> dict:
 def e5_criteria(s: pd.DataFrame) -> list[Criterion]:
     out = []
     for _, row in s.iterrows():
-        out.append(Criterion("E5", f"change located within one window, w={row.window}",
+        out.append(Criterion("E5", f"change located within one window, w={int(row.window)}",
                              row["located_within_window_mean"], ">= 0.9", row["located_within_window_mean"] >= 0.9))
-        out.append(Criterion("E5", f"false-alarm rate on unchanged data, w={row.window}",
+        out.append(Criterion("E5", f"false-alarm rate on unchanged data, w={int(row.window)}",
                              row["null_alarm_mean"], "<= 0.05", row["null_alarm_mean"] <= 0.05))
     return out
 
@@ -422,7 +422,7 @@ def e7_trial(p: dict, seed: int) -> dict:
 
 
 def e7_criteria(s: pd.DataFrame) -> list[Criterion]:
-    return [Criterion("E7", f"edge F1, {row.obs} {row.level}, T={row.t}", row["edge_f1_mean"], "reported", None)
+    return [Criterion("E7", f"edge F1, {row.obs} {row.level:g}, T={int(row.t)}", row["edge_f1_mean"], "reported", None)
             for _, row in s.iterrows()]
 
 

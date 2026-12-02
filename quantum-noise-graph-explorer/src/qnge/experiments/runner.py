@@ -74,6 +74,17 @@ def summarise(raw: pd.DataFrame, key: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def recompute_criteria(out: Path, keys: list[str]) -> pd.DataFrame:
+    """Re-evaluate the fixed pass marks on saved summaries (no new trials)."""
+    rows = []
+    for key in keys:
+        summ = pd.read_csv(out / "summary" / f"{key}.csv")
+        rows += [asdict(c) for c in EXPERIMENTS[key].criteria(summ)]
+    df = pd.DataFrame(rows)
+    df.to_csv(out / "criteria.csv", index=False)
+    return df
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--profile", choices=["quick", "full"], default="full")
@@ -81,7 +92,11 @@ def main() -> None:
     ap.add_argument("--only", nargs="*", default=list(EXPERIMENTS))
     ap.add_argument("--out", type=Path, default=Path("reports/phase4"))
     ap.add_argument("--workers", type=int, default=None)
+    ap.add_argument("--criteria-only", action="store_true", help="re-evaluate pass marks on saved summaries")
     args = ap.parse_args()
+    if args.criteria_only:
+        recompute_criteria(args.out, args.only)
+        return
 
     (args.out / "raw").mkdir(parents=True, exist_ok=True)
     (args.out / "summary").mkdir(parents=True, exist_ok=True)
