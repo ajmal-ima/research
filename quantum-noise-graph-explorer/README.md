@@ -27,9 +27,9 @@ The project simulates noise on a set of qubits with a known, planted correlation
 | 1 | Scientific formulation, models, validation design | Done |
 | 2 | Noise simulation, reproducible datasets, tests | Done |
 | 3 | Correlation matrices and network construction | Done |
-| 4 | Validation experiments | **This version**: 55 of 63 pass marks met, see [docs/validation.md](docs/validation.md) |
-| 5 | Streamlit dashboard | Not started |
-| 6 | Write-up and project page | Not started |
+| 4 | Validation experiments | Done: 55 of 63 pass marks met, see [docs/validation.md](docs/validation.md) |
+| 5 | Streamlit dashboard | Done, see [docs/dashboard.md](docs/dashboard.md) |
+| 6 | Write-up and project page | **This version**: [docs/summary.md](docs/summary.md) and [research.ajmal.science/noise-graph/](https://research.ajmal.science/noise-graph/) |
 
 ## Noise model
 
@@ -51,8 +51,9 @@ Each driving process follows one time law: white, random walk, slow drift (AR(1)
 ```bash
 cd quantum-noise-graph-explorer        # this folder, inside the research repo
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-pytest                                  # 151 tests, under 10 seconds
+pip install -e ".[dev,dashboard]"
+pytest                                  # 166 tests, about 15 seconds
+streamlit run dashboard/app.py          # the interactive dashboard
 python scripts/make_datasets.py         # writes results/datasets/*.npz
 python scripts/network_summary.py       # one network per preset
 python -m qnge.experiments.runner --repeats 200   # validation, about 12 min on 4 cores
@@ -106,6 +107,9 @@ src/qnge/
     registry.py        E1-E8 with their pass marks
     runner.py          seeded, parallel grid x repeats
     report.py          figures and the Markdown report
+  explore.py           compute layer behind the dashboard (no Streamlit import)
+  plots/               Plotly figure builders: network, heatmap, time series, statistics
+dashboard/             Streamlit app and its method notes
 configs/scenarios/     one TOML preset per model (A to F, plus observation)
 scripts/               dataset generation, network summary
 reports/phase4/        validation results: raw trials, summaries, figures, report
@@ -113,12 +117,14 @@ tests/                 unit and statistical tests
 docs/                  model notes, network methods, assumptions
 ```
 
-## References
+## Read more
 
-The full verified reading list is kept in the project's Phase 1 proposal and will move into `docs/` with Phase 6. Key starting points:
+- [docs/summary.md](docs/summary.md): the write-up: question, method, findings, limits.
+- [docs/validation.md](docs/validation.md): all eight experiments and their pass marks.
+- [docs/references.md](docs/references.md): the verified reading list (30 entries).
+- Project page: [research.ajmal.science/noise-graph/](https://research.ajmal.science/noise-graph/)
 
-- C. D. Wilen et al., Correlated charge noise and relaxation errors in superconducting qubits, *Nature* 594 (2021). [arXiv:2012.06029](https://arxiv.org/abs/2012.06029)
-- U. von Lüpke et al., Two-qubit spectroscopy of spatiotemporally correlated quantum noise in superconducting qubits, *PRX Quantum* 1, 010305 (2020). [arXiv:1912.04982](https://arxiv.org/abs/1912.04982)
-- R. Harper, S. T. Flammia, Learning correlated noise in a 39-qubit quantum processor, *PRX Quantum* 4, 040311 (2023). [arXiv:2303.00780](https://arxiv.org/abs/2303.00780)
-- L. Laloux, P. Cizeau, J.-P. Bouchaud, M. Potters, Noise dressing of financial correlation matrices, *Phys. Rev. Lett.* 83, 1467 (1999). [arXiv:cond-mat/9810255](https://arxiv.org/abs/cond-mat/9810255)
-- M. MacMahon, D. Garlaschelli, Community detection for correlation matrices, *Phys. Rev. X* 5, 021006 (2015). [arXiv:1311.1924](https://arxiv.org/abs/1311.1924)
+
+## License
+
+The code in this folder is released under the [MIT License](LICENSE). The rest of the `research` repository (the website) is not covered by it.
