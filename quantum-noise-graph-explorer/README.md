@@ -27,8 +27,8 @@ The project simulates noise on a set of qubits with a known, planted correlation
 | 1 | Scientific formulation, models, validation design | Done |
 | 2 | Noise simulation, reproducible datasets, tests | Done |
 | 3 | Correlation matrices and network construction | Done |
-| 4 | Validation experiments | **This version**: 55 of 63 pass marks met, see [docs/validation.md](docs/validation.md) |
-| 5 | Streamlit dashboard | Not started |
+| 4 | Validation experiments | Done: 55 of 63 pass marks met, see [docs/validation.md](docs/validation.md) |
+| 5 | Streamlit dashboard | **This version**, see [docs/dashboard.md](docs/dashboard.md) |
 | 6 | Write-up and project page | Not started |
 
 ## Noise model
@@ -51,8 +51,9 @@ Each driving process follows one time law: white, random walk, slow drift (AR(1)
 ```bash
 cd quantum-noise-graph-explorer        # this folder, inside the research repo
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-pytest                                  # 151 tests, under 10 seconds
+pip install -e ".[dev,dashboard]"
+pytest                                  # 166 tests, about 15 seconds
+streamlit run dashboard/app.py          # the interactive dashboard
 python scripts/make_datasets.py         # writes results/datasets/*.npz
 python scripts/network_summary.py       # one network per preset
 python -m qnge.experiments.runner --repeats 200   # validation, about 12 min on 4 cores
@@ -106,6 +107,9 @@ src/qnge/
     registry.py        E1-E8 with their pass marks
     runner.py          seeded, parallel grid x repeats
     report.py          figures and the Markdown report
+  explore.py           compute layer behind the dashboard (no Streamlit import)
+  plots/               Plotly figure builders: network, heatmap, time series, statistics
+dashboard/             Streamlit app and its method notes
 configs/scenarios/     one TOML preset per model (A to F, plus observation)
 scripts/               dataset generation, network summary
 reports/phase4/        validation results: raw trials, summaries, figures, report
