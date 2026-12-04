@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://ajmalscience.goatcounter.com; connect-src 'self' https://ajmalscience.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Quantum Noise Graph Explorer · research.ajmal.science</title>
   <meta name="description" content="Correlated noise in simulated multi-qubit systems, studied with classical correlation networks: what the methods recover, and where they fail. An independent computational research project by Ajmal." />
@@ -56,6 +56,8 @@
     "author": { "@type": "Person", "name": "Ajmal Ibn Mohammed Althaf", "url": "https://ajmal.science/" }
   }
   </script>
+  <script defer src="/gc.js"></script>
+  <script defer data-goatcounter="https://ajmalscience.goatcounter.com/count" src="/count.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -177,7 +179,7 @@
           <a href="img/dashboard-network.jpg"><img src="img/dashboard-network.jpg" width="1600" height="1406" alt="Dashboard showing a 36-qubit lattice with correlation edges drawn between neighbouring qubits." /></a>
           <figcaption>The Network tab on the spatial scenario: 36 qubits, edges for correlations that pass the test.</figcaption>
         </figure>
-        <p id="dashboard-link"><a class="btn go" style="display:inline-flex;align-items:center;text-decoration:none" href="https://qngres.streamlit.app/" rel="noopener">Open the live dashboard</a></p>
+        <p id="dashboard-link"><a class="btn go" data-goatcounter-click="out-qng-dashboard" style="display:inline-flex;align-items:center;text-decoration:none" href="https://qngres.streamlit.app/" rel="noopener">Open the live dashboard</a></p>
         <p class="aside">It runs on Streamlit Community Cloud. If nobody has used it for a while it may need a minute to wake up. You can also run it on your own computer:</p>
         <pre><code>git clone https://github.com/ajmal-ima/research
 cd research/quantum-noise-graph-explorer
