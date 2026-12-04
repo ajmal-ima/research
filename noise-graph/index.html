@@ -30,6 +30,7 @@
     figcaption { font-size: .92rem; color: var(--soft); margin-top: .45rem; max-width: 680px; }
     .wide { max-width: 980px !important; }
     figure.small { max-width: 560px !important; }
+    figure.reel { max-width: 270px !important; }
     .figs { display: grid; gap: 1rem; grid-template-columns: 1fr; }
     @media (min-width: 820px) { .figs.two { grid-template-columns: 1fr 1fr; } }
     .numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; margin: 1.2rem 0; }
@@ -83,7 +84,7 @@
         correlation networks, can go in recovering that structure, and where they break.
         So I simulated the noise, planted structure I knew was there, and tested the methods against it.
       </p>
-      <p class="meta">An independent computational research project · Python, NetworkX, Streamlit · <a href="https://qngres.streamlit.app/" rel="noopener">live dashboard</a> · <a href="https://github.com/ajmal-ima/research/tree/main/quantum-noise-graph-explorer">code on GitHub</a></p>
+      <p class="meta">An independent computational research project · Python, NetworkX, Streamlit · <a href="https://qngres.streamlit.app/" rel="noopener">live dashboard</a> · <a href="https://github.com/ajmal-ima/research/tree/main/quantum-noise-graph-explorer">code on GitHub</a> · <a data-goatcounter-click="out-qng-reel" href="https://www.instagram.com/reel/Dgh15ctpsa3/" rel="noopener">45-second reel</a></p>
       <div class="numbers">
         <div><b>55 / 63</b><span>pass marks met, set before the run</span></div>
         <div><b>23,400</b><span>seeded simulation trials</span></div>
@@ -185,6 +186,12 @@
 cd research/quantum-noise-graph-explorer
 pip install -e ".[dashboard]"
 streamlit run dashboard/app.py</code></pre>
+        <h3>In 45 seconds</h3>
+        <p>A short reel walks through the idea and the slow-drift trap, where a naive test finds 96 links between qubits that share nothing.</p>
+        <figure class="reel">
+          <a data-goatcounter-click="out-qng-reel" href="https://www.instagram.com/reel/Dgh15ctpsa3/" rel="noopener"><img src="img/reel-cover.jpg" width="540" height="960" loading="lazy" alt="Reel cover: 96 links between qubits that share nothing, drawn as arcs over 16 qubits in a line." /></a>
+          <figcaption><a data-goatcounter-click="out-qng-reel" href="https://www.instagram.com/reel/Dgh15ctpsa3/" rel="noopener">Watch the reel on Instagram</a></figcaption>
+        </figure>
       </div>
     </section>
 
