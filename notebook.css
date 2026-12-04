@@ -249,3 +249,8 @@ a.card:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink)
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 29 L6 20 L22 4 L28 10 L12 26 Z' fill='%23c94c3c' stroke='%2323211e' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 29 L6 20 L12 26 Z' fill='%23f4dcb0' stroke='%2323211e' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M3 29 L4.4 25 L7 27.6 Z' fill='%2323211e'/%3E%3Cpath d='M22 4 L28 10 L25.5 12.5 L19.5 6.5 Z' fill='%23e7c65a' stroke='%2323211e' stroke-width='1.6'/%3E%3C/svg%3E") 3 29, pointer;
   }
 }
+
+/* "what this means" notes under a paper or talk */
+.plain-note { margin-top: .3rem; }
+.plain-note summary { font-size: 1.2rem; min-height: 32px; }
+.plain-note p { font-size: .97rem; color: var(--soft); margin-top: .3rem; }
