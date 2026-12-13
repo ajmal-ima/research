@@ -25,12 +25,22 @@
   <link rel="stylesheet" href="/notebook.css" />
   <style>:root { --hl: var(--c-cyan); --hl-ink: var(--c-cyan); }</style>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "url": "https://research.ajmal.science/",
-    "mainEntity": {
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://research.ajmal.science/#website",
+      "url": "https://research.ajmal.science/",
+      "name": "research.ajmal.science",
+      "inLanguage": "en-IN",
+      "author": {
+        "@id": "https://ajmal.science/#person"
+      }
+    },
+    {
       "@type": "Person",
+      "@id": "https://ajmal.science/#person",
       "name": "Ajmal Ibn Mohammed Althaf",
       "url": "https://ajmal.science/",
       "sameAs": [
@@ -43,15 +53,23 @@
       "affiliation": {
         "@type": "CollegeOrUniversity",
         "name": "Kalasalingam Academy of Research and Education"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": "https://research.ajmal.science/",
+      "mainEntity": {
+        "@id": "https://ajmal.science/#person"
       },
-      "knowsAbout": [
-        "Molecular quantum mechanics",
-        "Spectroscopy",
-        "Quantum computing",
-        "Quantum communication"
-      ]
+      "@id": "https://research.ajmal.science/#webpage",
+      "isPartOf": {
+        "@id": "https://research.ajmal.science/#website"
+      },
+      "inLanguage": "en-IN"
     }
-  }
+  ]
+}
   </script>
   
   <script defer src="/gc.js"></script>
