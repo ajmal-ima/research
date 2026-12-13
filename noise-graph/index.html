@@ -46,16 +46,47 @@
     ol.refs li { margin-bottom: .35rem; }
   </style>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareSourceCode",
-    "name": "Quantum Noise Graph Explorer",
-    "description": "Simulation and correlation-network analysis of synthetic correlated noise in multi-qubit systems.",
-    "url": "https://research.ajmal.science/noise-graph/",
-    "codeRepository": "https://github.com/ajmal-ima/research/tree/main/quantum-noise-graph-explorer",
-    "programmingLanguage": "Python",
-    "author": { "@type": "Person", "name": "Ajmal Ibn Mohammed Althaf", "url": "https://ajmal.science/" }
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://research.ajmal.science/#website",
+      "url": "https://research.ajmal.science/",
+      "name": "research.ajmal.science",
+      "inLanguage": "en-IN",
+      "author": {
+        "@id": "https://ajmal.science/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ajmal.science/#person",
+      "name": "Ajmal Ibn Mohammed Althaf",
+      "url": "https://ajmal.science/"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "Quantum Noise Graph Explorer",
+      "description": "Simulation and correlation-network analysis of synthetic correlated noise in multi-qubit systems.",
+      "url": "https://research.ajmal.science/noise-graph/",
+      "codeRepository": "https://github.com/ajmal-ima/research/tree/main/quantum-noise-graph-explorer",
+      "programmingLanguage": "Python",
+      "author": {
+        "@id": "https://ajmal.science/#person"
+      },
+      "@id": "https://research.ajmal.science/#webpage",
+      "isPartOf": {
+        "@id": "https://research.ajmal.science/#website"
+      },
+      "inLanguage": "en-IN",
+      "about": {
+        "@id": "https://ajmal.science/#person"
+      }
+    }
+  ]
+}
   </script>
   <script defer src="/gc.js"></script>
   <script defer data-goatcounter="https://ajmalscience.goatcounter.com/count" src="/count.js"></script>
